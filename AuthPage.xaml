@@ -12,7 +12,7 @@ Title="Авторизация" FontFamily="Calibri">
                 <TextBox Name="TBoxLogin" FontSize="16" Height="32" VerticalContentAlignment="Center" Margin="0,0,0,20"/>
 
                 <Button Name="BtnLogin" Content="Войти" Height="36" FontSize="15" Click="BtnLogin_Click" Margin="0,0,0,10"/>
-                <Button Name="BtnGuest" Content="Войти как гость" Height="36" FontSize="14" Background="#888888" Click="BtnGuest_Click"/>
+                <Button Name="BtnGuest" Content="Войти как гость" Height="36" FontSize="14" Background="#FFFFFF" Foreground="#2A4B49" BorderBrush="#70B2AF" BorderThickness="1" Click="BtnGuest_Click"/>
             </StackPanel>
         </Border>
     </Grid>

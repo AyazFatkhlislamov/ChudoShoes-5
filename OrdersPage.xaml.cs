@@ -67,17 +67,7 @@ namespace ChudoShoes
 
         private StockItem ResolveStockItem(int rawStockId, List<StockItem> allStockItems)
         {
-            if (allStockItems == null || !allStockItems.Any())
-            {
-                return null;
-            }
-            var direct = allStockItems.FirstOrDefault(s => s.ID_StockItem == rawStockId);
-            if (direct != null)
-            {
-                return direct;
-            }
-            int mappedIndex = Math.Abs(rawStockId - 1) % allStockItems.Count;
-            return allStockItems[mappedIndex];
+            return allStockItems.FirstOrDefault(s => s.ID_StockItem == rawStockId);
         }
 
         private void LoadCatalogProductsForSearch(string searchText)
@@ -153,6 +143,11 @@ namespace ChudoShoes
             if (!e.Text.All(char.IsDigit))
             {
                 e.Handled = true;
+                MessageBox.Show(
+                    "В поле количества разрешен ввод только цифр.\nУкажите целое положительное число, например: 1.",
+                    "Некорректный ввод данных",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
         }
 
@@ -227,7 +222,6 @@ namespace ChudoShoes
                 MessageBox.Show("Ошибка загрузки заказов: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
         private void DataGridOrders_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var selectedOrder = DataGridOrders.SelectedItem as OrderViewItem;
